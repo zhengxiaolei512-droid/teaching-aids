@@ -6,56 +6,52 @@
 <title>辅助页 · 拾阶英语</title>
 <style>
   :root {
-    --paper: #f5f1e8; --card: #fffdf7; --ink: #1f2d2b; --muted: #68736f;
-    --line: #ded6c4; --accent: #2e6f5e; --accent2: #b26a2c;
+    --bg: #0b0e14; --panel: #141926; --line: #232a3d;
+    --text: #e8ecf5; --muted: #97a0b5; --accent: #ffb347; --accent2: #6ad0ff;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: radial-gradient(900px 520px at 85% -10%, #e8efe6 0%, var(--paper) 60%);
-    color: var(--ink);
-    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-    min-height: 100vh; line-height: 1.65;
+    background: radial-gradient(1200px 600px at 80% -10%, #1a2236 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Microsoft YaHei", sans-serif;
+    min-height: 100vh; line-height: 1.6;
   }
-  header { max-width: 980px; margin: 0 auto; padding: 68px 24px 24px; }
-  h1 {
-    font-family: "Songti SC", "STSong", "SimSun", serif;
-    font-size: clamp(34px, 5vw, 54px); letter-spacing: 2px;
-  }
-  h1 .dot { color: var(--accent2); }
-  .sub { color: var(--muted); margin-top: 10px; font-size: 17px; }
+  header { max-width: 1040px; margin: 0 auto; padding: 72px 24px 28px; }
+  h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: 1px; }
+  h1 .dot { color: var(--accent); }
+  .sub { color: var(--muted); margin-top: 12px; font-size: 18px; }
   .count {
-    display: inline-block; margin-top: 18px; padding: 5px 14px;
+    display: inline-block; margin-top: 20px; padding: 6px 14px;
     border: 1px solid var(--line); border-radius: 999px;
-    color: var(--accent); font-size: 14px; background: var(--card);
+    color: var(--accent2); font-size: 14px; background: var(--panel);
   }
   main {
-    max-width: 980px; margin: 0 auto; padding: 14px 24px 56px;
+    max-width: 1040px; margin: 0 auto; padding: 16px 24px 64px;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 18px;
+    gap: 20px;
   }
   .card {
-    position: relative; display: flex; flex-direction: column;
-    justify-content: space-between; gap: 16px; min-height: 148px;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 24px 24px 20px;
-    text-decoration: none; color: var(--ink);
-    box-shadow: 0 2px 0 rgba(31,45,43,.04);
-    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  }
-  .card::before {
-    content: ""; position: absolute; left: 0; top: 22px; bottom: 22px;
-    width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); opacity: .55;
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 22px; text-decoration: none; color: var(--text);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
   }
   .card:hover {
-    transform: translateY(-3px); border-color: var(--accent);
-    box-shadow: 0 10px 26px rgba(31,45,43,.12);
+    transform: translateY(-4px); border-color: var(--accent);
+    box-shadow: 0 12px 32px rgba(0,0,0,.45);
   }
-  .card h2 { font-size: 19px; line-height: 1.45; font-weight: 700; padding-left: 4px; }
-  .summary { color: var(--muted); font-size: 14px; padding-left: 4px; }
+  .chip {
+    align-self: flex-start; font-size: 12px; color: #0b0e14;
+    background: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600;
+  }
+  .card h2 { font-size: 20px; }
+  .sentence { color: var(--accent2); font-style: italic; font-size: 15px; }
+  .summary { color: var(--muted); font-size: 14px; flex: 1; }
   .go { color: var(--accent); font-size: 14px; font-weight: 600; }
   .empty { color: var(--muted); }
   footer {
-    max-width: 980px; margin: 0 auto; padding: 0 24px 46px;
+    max-width: 1040px; margin: 0 auto; padding: 0 24px 48px;
     color: var(--muted); font-size: 13px;
   }
 </style>
@@ -64,20 +60,29 @@
   <header>
     <h1>辅助页<span class="dot">.</span></h1>
     <p class="sub">课堂上随手打开的互动小页。</p>
-    <span class="count">共 3 个页面</span>
+    <span class="count">共 3 个辅助页</span>
   </header>
   <main>
       <a class="card" href="the-life-of-a-knight.html">
+        <span class="chip">英语五大句型</span>
         <h2>一个骑士的一生 The Life of a Knight</h2>
-        <span class="go">打开 &rarr;</span>
+        <p class="sentence">&ldquo;He is a knight.&rdquo;</p>
+        <p class="summary">跟随一名骑士的一生，把英语五大句型（SV、SVP、SVO、SVOC、SVOO）装进中世纪故事里。</p>
+        <span class="go">打开辅助页 &rarr;</span>
       </a>
       <a class="card" href="comparison-three-towers.html">
+        <span class="chip">比较级、最高级</span>
         <h2>谁更高，谁最高？ · 拾阶英语</h2>
-        <span class="go">打开 &rarr;</span>
+        <p class="sentence">&ldquo;The red tower is taller than the blue tower.&rdquo;</p>
+        <p class="summary">一座塔、两座塔、三座塔——点一点、比一比，在 tall / taller than / the tallest of the three 之间切换，看懂比较级和最高级。</p>
+        <span class="go">打开辅助页 &rarr;</span>
       </a>
       <a class="card" href="simple-present-label.html">
+        <span class="chip">一般现在时</span>
         <h2>凭什么给我贴标签？ · 一般现在时 | 拾阶英语</h2>
-        <span class="go">打开 &rarr;</span>
+        <p class="sentence">&ldquo;He sleeps in class.&rdquo;</p>
+        <p class="summary">只看今天，这样介绍他公平吗？拖回三周课堂记录，分清“平时习惯”和“正好这次”——这就是一般现在时。</p>
+        <span class="go">打开辅助页 &rarr;</span>
       </a>
   </main>
   <footer>索引更新于 2026-12-25 · 拾阶英语课堂辅助页</footer>
