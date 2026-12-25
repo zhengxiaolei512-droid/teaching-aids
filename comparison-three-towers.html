@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f4">
+<title>谁更高，谁最高？ · 拾阶英语</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17364b;--focus:#00766a;--bg:#faf9f4;--button:clamp(41px,5.7vh,60px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI","Microsoft Yahei",sans-serif;-webkit-font-smoothing:antialiased}
+main{height:100vh;height:100svh;min-height:400px;display:grid;grid-template-rows:12% 52% 21% 15%;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:0 clamp(16px,4vw,76px);position:relative;z-index:4}
+.brand{display:flex;align-items:center;gap:9px;color:#406070;letter-spacing:.05em;font-weight:700;font-size:clamp(15px,1.28vw,23px)}
+.brand svg{width:1.38em}
+button{appearance:none;background:transparent;color:inherit;border:none;cursor:pointer;display:inline-grid;place-items:center;margin:0;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #d98c2b;outline-offset:5px}
+header div,.tools{display:flex;align-items:center;gap:5px}
+.tool{color:#55717c;width:var(--button);height:var(--button);border-radius:50%}
+.tool svg,.move svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.tool:hover,.tool[aria-pressed=true]{color:var(--focus);background:#e4eee9}
+.tool[aria-pressed=false] .cut{display:none}
+#world{position:relative;align-self:end;justify-self:center;width:min(90vw,105vh);height:100%;isolation:isolate;--gap:min(23vw,30vh);--tower:min(25.8vw,23.5vh);--span:min(100%,2vw);--th:min(53vw,47vh);--gap2:min(18vw,20vh)}
+#world:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#c6caca 24%,#c6caca 76%,transparent);z-index:-2}
+.tower{position:absolute;width:var(--tower);height:var(--th);bottom:-1%;left:calc(50% - var(--tower)/2);border-radius:11%;transform:translateX(var(--x));transition:transform .48s cubic-bezier(.23,.8,.3,1),opacity .3s;align-content:end}
+.tower.gone{opacity:0;pointer-events:none;transform:translateX(var(--x)) translateY(5%) scale(.92)}
+.tower svg{width:100%;height:auto;display:block;overflow:visible;pointer-events:none}
+.tower .top{transition:transform .25s ease}
+.tower:hover .top{transform:translateY(-2px)}
+.tower::after{content:"";position:absolute;bottom:-1%;width:122%;left:-11%;height:10%;background:radial-gradient(ellipse,#48505b38,transparent 68%);z-index:-1}
+#sentence{margin:0;align-self:center;justify-self:center;width:96%;text-align:center;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;letter-spacing:-.038em;font-weight:650;line-height:1.4;font-size:min(4.05vw,7.1vh);text-wrap:balance;position:relative}
+#sentence strong{font-weight:800;position:relative;white-space:nowrap;color:#007266;letter-spacing:-.035em;box-shadow:inset 0 -.16em #b5e6d7}
+#sentence .keep{white-space:nowrap}
+#sentence.concealed{visibility:hidden}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.6vw,52px);padding-bottom:1.4vh}
+.move{width:clamp(46px,7vh,76px);aspect-ratio:1/1;color:var(--ink);border:1px solid #ccd7d6;border-radius:50%;transition:transform .16s,background-color .16s}
+#next{background:var(--ink);color:#fff;border-color:var(--ink)}
+.move:hover:not(:disabled){transform:translateY(-2px);border-color:#007266;color:var(--focus)}
+#next:hover:not(:disabled){background:var(--focus);color:white}
+.move:disabled{opacity:.32;cursor:default}
+#steps{display:flex;gap:2px;align-items:center}
+.step{width:clamp(36px,4vw,62px);aspect-ratio:1/1;font:650 clamp(16px,2.35vh,23px) "Segoe UI",Arial,sans-serif;border-radius:50%;color:#697e82}
+.step[aria-current=step]{color:#006359;background:#d8efe6}
+.step:hover{box-shadow:inset 0 0 0 1px #93b4ad}
+@media(max-aspect-ratio:4/5){
+ main{grid-template-rows:11% 46% 25% 18%}
+ #world{--tower:min(28vw,22vh);--th:min(56vw,44vh);--gap:29vw;--gap2:19vw;width:95%}
+ #sentence{font-size:clamp(21px,7.2vw,5.4vh);width:94%;line-height:1.52}
+ .brand{font-size:14px}.tools{gap:1px}
+}
+@media(max-height:480px){
+ main{min-height:300px;grid-template-rows:15% 46% 19% 20%}
+ #world{--tower:21vh;--th:42vh}
+ :root{--button:36px}
+ nav{padding-bottom:0}.move{width:38px}.step{width:32px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 28 26" aria-hidden="true"><path d="M0 17h7v8H0zM10 9h7v16h-7z" fill="#0a8171"/><path d="M20 1h7v24h-7z" fill="#174256"/></svg>拾阶英语</div>
+<div class="tools">
+<button class="tool" id="cover" aria-label="隐藏例句" title="隐藏例句 (H)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/><path class="cut" d="M3 3L21 21"/></svg></button>
+<button class="tool" id="reset" aria-label="还原" title="还原 (R)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.6 7.4M4 4v6h6"/></svg></button>
+<button class="tool" id="full" aria-label="全屏" title="全屏 (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+</div></header>
+<section id="world" aria-label="积木塔，点击较矮的塔，让它成为最高的一座。">
+<button type="button" class="tower" id="red" aria-label="红塔"></button>
+<button type="button" class="tower" id="blue" aria-label="蓝塔"></button>
+<button type="button" class="tower" id="green" aria-label="绿塔"></button>
+</section>
+<p id="sentence" lang="en" aria-live="polite"></p>
+<nav aria-label="切换场景">
+<button id="back" class="move" aria-label="上一步" title="上一步 (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="steps">
+<button class="step" aria-label="一座塔，原级">1</button>
+<button class="step" aria-label="两座塔，比较级">2</button>
+<button class="step" aria-label="三座塔，最高级">3</button>
+</div>
+<button id="next" class="move" aria-label="下一步" title="下一步 (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('.step')];
+const colors=['red','blue','green'];
+const palettes=[['#ff826e','#ef574a','#c13e34','#ffbba1'],['#5cb5fa','#2685e2','#1860b4','#a2dbff'],['#4bc995','#1da977','#0c825f','#9fe5bd']];
+const faces=['M58 20q4 5 8 0','M57 19 Q62 27 67 19 Z','M58 20q4 5 8 0'];
+function stack(i,n){
+ const [front,low,shade,shine]=palettes[i],id=colors[i];
+ let pieces='<svg aria-hidden="true" viewBox="0 0 150 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'front" x2=".17" y2="1"><stop stop-color="'+front+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient><linearGradient id="'+id+'side" x2=".6" y2="1"><stop stop-color="'+low+'"/><stop offset="1" stop-color="'+shade+'"/></linearGradient></defs>';
+ for(let j=0;j<n;j++){
+  const top=j===n-1;
+  pieces+='<g transform="translate(6 '+(290-36*(j+1))+')"><g'+(top?' class="top"':'')+'>';
+  pieces+='<path d="M5 0h109l24-12v29q0 5-4 7l-16 10q-3 2-8 2H6Z" fill="url(#'+id+'side)"/>';
+  pieces+='<path d="M1 4 Q0 0 6 -3 L21 -12 Q24 -14 28 -14H132 Q139 -14 138 -10 L117 4Z" fill="'+shine+'"/>';
+  pieces+='<rect x="0" y=".5" width="117" height="35.5" rx="5.5" fill="url(#'+id+'front)"/><path d="M2 6 Q2 2 7 2H111" stroke="#fff" stroke-width="1.45" opacity=".32" fill="none"/>';
+  if(top){
+   for(let k of [35,69,103])pieces+='<path d="M'+(k-12)+' -15v7a12 4.8 0 0 0 24 0v-7" fill="'+low+'"/><ellipse cx="'+k+'" cy="-15" rx="12" ry="4.7" fill="'+shine+'" stroke="#ffffff55"/>';
+   pieces+='<g transform="translate(-4,0)" fill="#122e45"><ellipse cx="43" cy="16" rx="3" ry="4.2"/><ellipse cx="81" cy="16" rx="3" ry="4.2"/><path d="'+faces[i]+'" stroke="#122e45" fill="'+(i===1?'#122e45':'none')+'" stroke-linecap="round" stroke-width="2"/><g fill="#ffcdc1" opacity=".78"><ellipse cx="35" cy="23" rx="5" ry="2.3"/><ellipse cx="89" cy="23" rx="5" ry="2.3"/></g></g>';
+  }
+  pieces+='</g></g>';
+ }
+ return pieces+'</svg>';
+}
+let level=1,heights=[4,7,5],hide=false;
+const current=()=>level===1?[1]:level===2?[0,1]:[0,1,2];
+function show(){
+ const ids=current(), sorted=ids.slice().sort((a,b)=>heights[b]-heights[a]),winner=sorted[0];
+ for(let i=0;i<3;i++){
+  const node=$(colors[i]),gone=!ids.includes(i);
+  node.style.setProperty('--x',level===1?(i-1)*32+'vw':level===2?(i===2?'34vw':i===0?'calc(-1 * var(--gap2))':'var(--gap2)'):['calc(-1 * var(--gap))','0px','var(--gap)'][i]);
+  node.classList.toggle('gone',gone);node.setAttribute('aria-hidden',String(gone));
+  node.disabled=gone;node.tabIndex=gone?-1:0;
+  node.setAttribute('aria-label',['红','蓝','绿'][i]+'塔，'+heights[i]+'层。'+(i===winner?'进入下一幅':'和最高塔交换高度'));
+  if(node.dataset.h!=heights[i]){node.innerHTML=stack(i,heights[i]);node.dataset.h=heights[i]}
+ }
+ const phrase='<span class="keep">The '+colors[winner]+' tower</span> is ';
+ const term=level===1?'<strong>tall</strong>.':level===2?'<strong>taller</strong> than <span class="keep">the '+colors[sorted[1]]+' tower.</span>':'<strong>the tallest</strong> <span class="keep">of the three.</span>';
+ $('sentence').innerHTML=phrase+term;
+ $('back').disabled=level===1;
+ $('next').disabled=level===3;
+ buttons.forEach((b,i)=>{if(i===level-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+}
+function setLevel(n){
+ if(n<1||n>3)return;
+ if(level===3&&n<3&&heights[2]===7){let k=heights.indexOf(5);[heights[k],heights[2]]=[7,5]}
+ if(n===1)heights=[4,7,5];
+ level=n;show();
+}
+function conceal(on){
+ hide=on;$('sentence').classList.toggle('concealed',on);$('cover').setAttribute('aria-pressed',String(on));
+ $('cover').title=(on?'显示':'隐藏')+'例句 (H)';$('cover').setAttribute('aria-label',$('cover').title)
+}
+colors.forEach((name,i)=>$(name).onclick=()=>{
+ const best=heights.indexOf(7);
+ if(best===i){setLevel(level===3?1:level+1);return}
+ [heights[i],heights[best]]=[7,heights[i]];show();
+});
+buttons.forEach((b,i)=>b.onclick=()=>setLevel(i+1));
+$('back').onclick=()=>setLevel(level-1);$('next').onclick=()=>setLevel(level+1);
+$('cover').onclick=()=>conceal(!hide);
+$('reset').onclick=()=>{conceal(false);setLevel(1)};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+document.addEventListener('fullscreenchange',()=>{let a=document.fullscreenElement?'退出全屏':'全屏';$('full').setAttribute('aria-label',a);$('full').title=a+' (F)'});
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||e.repeat)return;
+ const k=e.key.toLowerCase();
+ if(k==='arrowright'||k==='pagedown')setLevel(level+1);
+ else if(k==='arrowleft'||k==='pageup')setLevel(level-1);
+ else if(['1','2','3'].includes(k))setLevel(+k);
+ else if(k==='h')conceal(!hide);
+ else if(k==='f')$('full').click();
+ else if(k==='r')$('reset').click();else return;
+ e.preventDefault();
+});
+show();
+</script>
+</body>
+</html>
